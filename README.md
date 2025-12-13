@@ -1,6 +1,6 @@
 # Reconocimiento de Instrumentos Predominantes en Música Polifónica
 
-**Autor:** Estefany Haideé Moreno Alcalá, María del Rayo Hernandez Delgado, Franciso Javier Tiscareño
+**Autor:** Estefany Haideé Moreno Alcalá, María del Rayo Hernandez Delgado, Franciso Javier Tiscareño Alcantar
 
 ## Resumen Ejecutivo
 
