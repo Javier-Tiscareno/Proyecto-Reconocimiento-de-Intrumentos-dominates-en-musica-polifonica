@@ -4,8 +4,7 @@
 
 ## Resumen Ejecutivo
 
-Este proyecto presenta tres enfoques distintos para abordar la tarea de reconocimiento de instrumentos musicales predominantes en música polifónica utilizando el dataset IRMAS (Instrument Recognition in Musical Audio Signals). Cada enfoque explora diferentes estrategias arquitecturales y metodológicas, desde clasificadores híbridos basados en embeddings y redes Kolmogorov-Arnold (KAN), hasta técnicas avanzadas de Neural Architecture Search (NAS) con proxies zero-shot, y arquitecturas CNN tradicionales entrenadas end-to-end.
-
+Este proyecto presenta tres enfoques distintos para abordar la tarea de reconocimiento de instrumentos musicales predominantes en música polifónica utilizando el dataset IRMAS (Instrument Recognition in Musical Audio Signals). Cada enfoque explora diferentes estrategias arquitecturales y metodológicas, desde clasificadores híbridos basados en embeddings y redes Kolmogorov-Arnold (KAN), hasta técnicas avanzadas de Neural Architecture Search (NAS) con proxies zero-shot, y modelos Transformer especializados para audio.
 ## Dataset
 
 **IRMAS (Instrument Recognition in Musical Audio Signals)**
@@ -170,109 +169,92 @@ Este proyecto presenta tres enfoques distintos para abordar la tarea de reconoci
 - `Proyecto_NAS/Entregables/Zero-Shot-NAS-instrument-recognition/README_Zero-shot-proxy-ensemble.md`
 
 ---
+### Enfoque 3: Audio Spectrogram Transformer (AST)
 
-### Enfoque 3: CNN Tradicional End-to-End
+#### Descripción
 
-**Descripción:** Este enfoque utiliza arquitecturas CNN tradicionales entrenadas de forma end-to-end directamente sobre espectrogramas, sin etapas intermedias ni técnicas de NAS.
+Este enfoque utiliza el **Audio Spectrogram Transformer (AST)** para abordar la tarea de **reconocimiento del instrumento musical predominante** en música polifónica. AST es una arquitectura basada en **Transformers** que extiende los principios de los Vision Transformers al dominio del audio, modelando espectrogramas como secuencias de parches espectro-temporales y capturando dependencias globales mediante mecanismos de atención.
 
-#### Arquitecturas Disponibles
 
-**1. Han16 (Arquitectura Base)**
-- 4 bloques convolucionales (32, 64, 128, 256 canales)
-- LeakyReLU(0.33) como activación
-- MaxPool2d y AdaptiveMaxPool2d
-- Dropout para regularización
-- Capa fully-connected grande (1024 unidades)
-- **Parámetros:** ~1.5M
+#### Arquitectura
 
-**2. Han16HalfClass**
-- Misma estructura convolucional que Han16
-- Capa fully-connected reducida (256 unidades)
-- **Parámetros:** ~1.2M
+- **Modelo base:** Audio Spectrogram Transformer (AST)
+- **Entrada:** Espectrogramas log-Mel  
+  - 1 canal (mono)  
+  - 128 bandas Mel  
+  - Ventanas temporales segmentadas y normalizadas
+- **Tokenización:** División del espectrograma en parches espectro-temporales
+- **Backbone:** Transformer encoder con atención multi-cabeza
+- **Capa de salida:**  
+  - Capa fully-connected adaptada a **11 clases (IRMAS)**  
+  - Entrenamiento supervisado con CrossEntropyLoss
 
-**3. ResNet18Spectrogram**
-- ResNet18 adaptado para espectrogramas
-- Primera capa adaptada para 1 canal
-- Bloques residuales
-- **Parámetros:** ~11M
-
-**4. ResNet10Spectrogram**
-- ResNet10 adaptado (versión reducida)
-- **Parámetros:** ~5M
-
-**5. CNNSmall**
-- 3 capas convolucionales (32, 64, 128 canales)
-- BatchNorm para estabilización
-- ReLU como activación
-- **Parámetros:** ~129K
-
-**6. VisionTransformerTiny**
-- Arquitectura basada en Transformers
-- Divide espectrograma en patches de 8x8
-- 12 bloques Transformer, 3 cabezas de atención
-- **Parámetros:** ~5.4M
+El modelo es inicializado a partir de pesos pre-entrenados y posteriormente ajustado (*fine-tuning*) al dominio MIR.
 
 #### Proceso de Entrenamiento
 
-1. **Preprocesamiento:**
-   - Conversión de audio a espectrogramas Mel
-   - Normalización z-score per-sample
-   - División train/val (80/20)
+1. **Preprocesamiento del audio**
+   - Conversión de audio a espectrogramas log-Mel
+   - Normalización por muestra
+   - Segmentación temporal para garantizar entradas de tamaño fijo
 
-2. **Entrenamiento:**
+2. **Entrenamiento**
+   - Esquema **single-label** (instrumento predominante)
    - Optimizador: Adam
-   - Learning rate: 0.001 (con scheduler)
-   - Loss: CrossEntropyLoss (con balanceo de clases opcional)
-   - Batch size: 32
-   - Épocas: 20-80 (dependiendo del modelo)
+   - Fine-tuning del backbone Transformer
+   - Validación continua para selección de modelo
 
-3. **Evaluación:**
-   - Validación: Accuracy, F1-score (macro), MAP
-   - Test: Métricas multi-label (Exact Match, F1 macro/micro, Precision, Recall)
+3. **Evaluación**
+   - **Validación:** métricas single-label
+   - **Test:** métricas multi-label, respetando la anotación original de IRMAS
+
 
 #### Ventajas
-- Implementación directa y sencilla
-- Entrenamiento end-to-end optimizado para la tarea
-- Sin dependencias externas (NATS-Bench, modelos pre-entrenados)
-- Fácil de interpretar y depurar
+
+- Captura dependencias globales en el dominio tiempo–frecuencia
+- Arquitectura moderna basada en atención
+- Alto desempeño en validación single-label
+- Buen comportamiento en evaluación multi-label pese al desajuste de anotaciones
+- Modelo fácilmente extensible a configuraciones multi-etiqueta
 
 #### Desventajas
-- Requiere entrenamiento completo de cada arquitectura
-- No explora automáticamente el espacio de arquitecturas
-- Mayor tiempo computacional para evaluar múltiples arquitecturas
-- Puede requerir más experimentación manual
 
+- Mayor costo computacional que CNNs tradicionales
+- Requiere GPU para entrenamiento eficiente
+- Sensible al desbalance de clases del dataset
+- Entrenamiento single-label no explota completamente la información multi-label del test
+
+#### Resultados esperados
+
+- **Validación (single-label):**
+  - Accuracy 
+  - F1-score (macro) 
+  - mAP
+
+- **Test (multi-label):**
+  - F1-score (macro) 
+  - mAP 
+
+- **Tiempo de ejecución:**
+  - 60 minutos
 #### Archivos Principales
-- `base_modelsIC.py`: Módulo con todas las arquitecturas adaptadas
-- `short_train.py`: Entrenamiento corto para evaluación rápida
-- `full_train.py`: Entrenamiento completo
-- `train_han_full.py`: Entrenamiento específico de modelos Han
-- Scripts SLURM para ejecución en GPU
 
-#### Resultados Esperados
-- **Han16HalfClass:** Mejor rendimiento que Han16 (~70% val_acc)
-- **ResNet18/ResNet10:** Mejores métricas generales (~70% val_acc, ~60% test_f1_micro)
-- **CNN-small:** Rendimiento moderado pero eficiente
-- **ViT-tiny:** Rendimiento variable dependiendo de la configuración
-
-#### Documentación
-- `Proyecto_NAS/Entregables/Zero-Shot-NAS-instrument-recognition/README_base_modelsIC.md`
-- `Proyecto_NAS/Entregables/Zero-Shot-NAS-instrument-recognition/README_train_han.md`
+- `AST_IRMAS.ipynb`: Notebook principal de entrenamiento y evaluación
 
 ---
 
 ## Comparación de Enfoques
 
-| Característica | Enfoque 1: Embeddings + KAN | Enfoque 2: Zero-Shot NAS | Enfoque 3: CNN End-to-End |
-|----------------|---------------------------|--------------------------|---------------------------|
-| **Complejidad** | Media (2 etapas) | Alta (múltiples fases) | Baja (directo) |
-| **Tiempo de desarrollo** | Medio | Alto | Bajo |
-| **Tiempo de entrenamiento** | Bajo (solo clasificador) | Medio (validación requerida) | Alto (cada arquitectura) |
-| **Exploración de arquitecturas** | No | Sí (automática) | No (manual) |
-| **Dependencias externas** | Modelo base pre-entrenado | NATS-Bench | Ninguna |
-| **Interpretabilidad** | Media | Baja | Alta |
-| **Escalabilidad** | Media | Alta | Baja |
-| **Mejor para** | Clasificación refinada | Selección de arquitectura | Entrenamiento directo |
+| Característica | Enfoque 1: Embeddings + KAN | Enfoque 2: Zero-Shot NAS | Enfoque 3: AST |
+|---------------|-----------------------------|--------------------------|----------------|
+| **Complejidad** | Media (2 etapas) | Alta (múltiples fases) | Alta (Transformer end-to-end) |
+| **Tiempo de desarrollo** | Medio | Alto | Medio |
+| **Tiempo de entrenamiento** | Bajo (solo clasificador) | Medio (validación requerida) | Alto (fine-tuning completo) |
+| **Exploración de arquitecturas** | No | Sí (automática) | No |
+| **Dependencias externas** | Modelo base pre-entrenado | NATS-Bench | Modelo AST pre-entrenado |
+| **Interpretabilidad** | Media | Baja | Baja |
+| **Escalabilidad** | Media | Alta | Media |
+| **Mejor para** | Clasificación refinada | Selección de arquitectura | Modelado end-to-end de audio complejo |
 
 ## Requisitos del Sistema
 
@@ -282,6 +264,7 @@ Este proyecto presenta tres enfoques distintos para abordar la tarea de reconoci
 - NumPy, Pandas, scikit-learn
 - matplotlib, seaborn (visualizaciones)
 - tqdm (barras de progreso)
+- librosa
 
 ### Hardware
 - GPU NVIDIA (recomendado para entrenamiento)
@@ -319,6 +302,11 @@ Proyecto_MIR/
 │           ├── compute_proxies.py
 │           ├── natsbench_utils.py
 │           └── README_*.md
+├── Proyecto_AST/
+│   └── Entregables/
+│       └── AST-instrument-recognition/
+│           ├── AST_IRMAS.ipynb  # Enfoque 3
+│           ├── README.md
 └── README.md                               # Este archivo
 ```
 
@@ -396,6 +384,7 @@ Proyecto_MIR/
 - **NATS-Bench:** Benchmark for Neural Architecture Search
 - **Zero-Shot NAS:** Técnicas de estimación de rendimiento sin entrenamiento
 - **Kolmogorov-Arnold Networks:** Liu, Z., et al. "KAN: Kolmogorov-Arnold Networks", 2024
+- Yuan Gong, Yu-An Chung, and James Glass. Ast: Audio spectrogram transformer, 2021
 
 ### Código Base
 - Proyecto base de la materia Análisis Multimodal para MIR
@@ -414,4 +403,4 @@ Este proyecto es parte de un trabajo académico. Por favor, consultar con el aut
 
 ---
 
-**Última actualización:** Diciembre 2024
+**Última actualización:** Diciembre 2025
