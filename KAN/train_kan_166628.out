@@ -1,0 +1,118 @@
+==========================================
+Job ID: 166628
+Job Name: train_kan
+Node: g-0-6
+Fecha: Tue Dec  9 01:14:57 PM CST 2025
+==========================================
+Verificando GPU...
+Tue Dec  9 13:14:59 2025       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 545.23.08              Driver Version: 545.23.08    CUDA Version: 12.3     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA TITAN RTX               Off | 00000000:18:00.0 Off |                  N/A |
+| 40%   61C    P0              75W / 280W |      0MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA TITAN RTX               Off | 00000000:86:00.0 Off |                  N/A |
+| 38%   44C    P0              33W / 280W |      0MiB / 24576MiB |      0%      Default |
+|                                         |                      |                  N/A |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+Verificando PyTorch...
+PyTorch: 2.5.1+cu121
+CUDA available: True
+GPUs: 2
+
+Iniciando entrenamiento del clasificador KAN...
+================================================================================
+CARGANDO DATASETS
+================================================================================
+Train: 16092 muestras
+Val: 4023 muestras
+Test: 2874 archivos
+
+================================================================================
+CREANDO MODELO KAN
+================================================================================
+Modelo creado
+Número de parámetros: 181,899
+Usando dispositivo: cuda:1
+
+================================================================================
+ENTRENAMIENTO
+================================================================================
+Epoch 1/10 - Train Loss: 0.4781, Train Acc: 0.8689, Val Acc: 0.7159, Val F1: 0.7047, Val MAP: 0.7575, LR: 0.001000
+Epoch 2/10 - Train Loss: 0.3246, Train Acc: 0.9062, Val Acc: 0.7186, Val F1: 0.7074, Val MAP: 0.7636, LR: 0.001000
+Epoch 3/10 - Train Loss: 0.2992, Train Acc: 0.9113, Val Acc: 0.7201, Val F1: 0.7097, Val MAP: 0.7664, LR: 0.001000
+Epoch 4/10 - Train Loss: 0.2802, Train Acc: 0.9159, Val Acc: 0.7231, Val F1: 0.7115, Val MAP: 0.7655, LR: 0.001000
+Epoch 5/10 - Train Loss: 0.2705, Train Acc: 0.9182, Val Acc: 0.7191, Val F1: 0.7080, Val MAP: 0.7664, LR: 0.001000
+Epoch 6/10 - Train Loss: 0.2609, Train Acc: 0.9200, Val Acc: 0.7258, Val F1: 0.7141, Val MAP: 0.7683, LR: 0.001000
+Epoch 7/10 - Train Loss: 0.2549, Train Acc: 0.9211, Val Acc: 0.7206, Val F1: 0.7087, Val MAP: 0.7664, LR: 0.001000
+Epoch 8/10 - Train Loss: 0.2512, Train Acc: 0.9215, Val Acc: 0.7228, Val F1: 0.7108, Val MAP: 0.7700, LR: 0.001000
+Epoch 9/10 - Train Loss: 0.2397, Train Acc: 0.9246, Val Acc: 0.7246, Val F1: 0.7133, Val MAP: 0.7709, LR: 0.001000
+Epoch 10/10 - Train Loss: 0.2346, Train Acc: 0.9264, Val Acc: 0.7191, Val F1: 0.7067, Val MAP: 0.7669, LR: 0.001000
+
+================================================================================
+ENCONTRANDO UMBRALES OPTIMOS
+================================================================================
+Estrategia: Optimización conjunta de todas las clases
+Métrica objetivo: F1 macro (simplificado para evitar overfitting)
+Pasos de búsqueda: 0.05 (más gruesos para evitar overfitting al validation)
+Optimizando umbrales para F1 macro (esto puede tardar)...
+
+Umbrales óptimos por clase:
+  cel: 0.600
+  cla: 0.350
+  flu: 0.300
+  gac: 0.300
+  gel: 0.500
+  org: 0.600
+  pia: 0.550
+  sax: 0.300
+  tru: 0.600
+  vio: 0.400
+  voi: 0.500
+
+Umbrales guardados en: results/kan_classifier/optimal_thresholds.npy
+
+================================================================================
+EVALUACION EN TEST SET
+================================================================================
+
+Resultados finales:
+  Val Accuracy: 0.7258
+  Val F1 (macro): 0.7141
+  Val MAP: 0.7683
+  Test Exact Match: 0.0592
+  Test F1 (macro): 0.1084
+  Test F1 (micro): 0.2052
+  Test Precision (macro): 0.1779
+  Test Recall (macro): 0.0940
+  Tiempo de entrenamiento: 3702.25 segundos (61.70 minutos)
+
+Checkpoint guardado en: results/kan_classifier/kan_best.ckpt
+Pesos del modelo guardados en: results/kan_classifier/kan_best.pt
+Métricas guardadas en: results/kan_classifier/test_metrics.csv
+Métricas también guardadas en JSON: results/kan_classifier/test_metrics.json
+Matriz de confusión (val) guardada en: results/kan_classifier/val_confusion_matrix.npy
+Matrices de confusión (test) guardadas en: results/kan_classifier/test_confusion_matrices.npy
+
+================================================================================
+ENTRENAMIENTO COMPLETADO
+================================================================================
+
+==========================================
+Entrenamiento completado: Tue Dec  9 03:01:51 PM CST 2025
+==========================================
