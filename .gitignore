@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# SLURM output files
+*.err
+*.out
+
+# Model files (large binary files)
+*.ckpt
+*.pth
+*.pt
+*.h5
+*.pkl
+*.npy
+*.npz
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.venv
+env/
+venv/
+
+# Data files (uncomment if you don't want to track data)
+# *.csv
+# *.json
+

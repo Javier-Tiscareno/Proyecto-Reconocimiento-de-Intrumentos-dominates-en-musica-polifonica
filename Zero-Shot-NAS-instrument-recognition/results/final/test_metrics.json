@@ -1,0 +1,50 @@
+[
+  {
+    "arch_id": "resnet18",
+    "arch_name": "ResNet18",
+    "val_acc": 0.6992294307730549,
+    "val_f1": 0.6908974834707463,
+    "val_map": 0.7567090201820811,
+    "test_predominant_acc": 0.7609603340292276,
+    "test_predominant_f1": 0.8642560758743331,
+    "test_exact_match": 0.4519832985386221,
+    "test_f1_macro": 0.522551738822568,
+    "test_f1_micro": 0.6310758592637787,
+    "test_precision_macro": 0.5148575886588339,
+    "test_recall_macro": 0.557263246117293,
+    "train_time": 1056.2842078208923,
+    "checkpoint": "results/final/resnet18_best.ckpt"
+  },
+  {
+    "arch_id": "resnet10",
+    "arch_name": "ResNet10",
+    "val_acc": 0.6994780014914244,
+    "val_f1": 0.6925387118010676,
+    "val_map": 0.7507672534983905,
+    "test_predominant_acc": 0.7376478775226165,
+    "test_predominant_f1": 0.8490188225871045,
+    "test_exact_match": 0.43075852470424497,
+    "test_f1_macro": 0.5269023380219217,
+    "test_f1_micro": 0.6196868008948546,
+    "test_precision_macro": 0.5154606253148808,
+    "test_recall_macro": 0.5805010554479609,
+    "train_time": 677.8709669113159,
+    "checkpoint": "results/final/resnet10_best.ckpt"
+  },
+  {
+    "arch_id": "vit_tiny",
+    "arch_name": "ViT-tiny",
+    "val_acc": 0.42629878200348,
+    "val_f1": 0.41201462685057116,
+    "val_map": 0.41188570185195966,
+    "test_predominant_acc": 0.616214335421016,
+    "test_predominant_f1": 0.76254036598493,
+    "test_exact_match": 0.36012526096033404,
+    "test_f1_macro": 0.4270154064938632,
+    "test_f1_micro": 0.546064673581452,
+    "test_precision_macro": 0.44023983994487287,
+    "test_recall_macro": 0.4637715698756498,
+    "train_time": 2399.421289205551,
+    "checkpoint": "results/final/vit_tiny_best.ckpt"
+  }
+]

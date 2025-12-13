@@ -1,0 +1,7 @@
+arch_id,arch_name,pred_acc,pred_rank
+resnet18,ResNet18,93.71584582539687,1
+resnet10,ResNet10,93.1394288624339,2
+vit_tiny,ViT-tiny,87.32378082600731,3
+cnn_small,CNN-small,16.73635266666667,4
+han16,Han16,7.163276666666666,5
+han16halfclass,Han16HalfClass,7.163276666666666,5

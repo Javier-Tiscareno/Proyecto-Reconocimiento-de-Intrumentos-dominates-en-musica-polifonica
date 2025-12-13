@@ -1,0 +1,34 @@
+[
+  {
+    "arch_id": "han16",
+    "arch_name": "Han16",
+    "val_acc": 0.6708923688789461,
+    "val_f1": 0.6576929819944927,
+    "val_map": 0.731390031387611,
+    "test_predominant_acc": 0.7616562282533055,
+    "test_predominant_f1": 0.86470472052143,
+    "test_exact_match": 0.4495476687543493,
+    "test_f1_macro": 0.5233183390158193,
+    "test_f1_micro": 0.6304657311368721,
+    "test_precision_macro": 0.5326186146537117,
+    "test_recall_macro": 0.5837807503952621,
+    "train_time": 468.3074064254761,
+    "checkpoint": "results/han_models/han16_best.ckpt"
+  },
+  {
+    "arch_id": "han16halfclass",
+    "arch_name": "Han16HalfClass",
+    "val_acc": 0.707183693760875,
+    "val_f1": 0.6930816924224716,
+    "val_map": 0.7661764470663297,
+    "test_predominant_acc": 0.7689631176061239,
+    "test_predominant_f1": 0.869394177812746,
+    "test_exact_match": 0.4488517745302714,
+    "test_f1_macro": 0.53463101259861,
+    "test_f1_micro": 0.6300589790522676,
+    "test_precision_macro": 0.5325306639225164,
+    "test_recall_macro": 0.6026676503045144,
+    "train_time": 465.4289309978485,
+    "checkpoint": "results/han_models/han16halfclass_best.ckpt"
+  }
+]
